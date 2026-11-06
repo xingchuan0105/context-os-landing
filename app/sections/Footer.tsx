@@ -3,13 +3,10 @@
 import React from 'react';
 import { useSiteLocale } from '@/lib/site-locale';
 
-const APP_TRIAL =
-  'https://app.contextlm.top/login?next=' +
-  encodeURIComponent('/dashboard') +
-  '&utm_source=portal&utm_medium=footer&utm_campaign=team_trial';
-
-const APP_CLIENT =
-  'https://app.contextlm.top/desktop?utm_source=portal&utm_medium=footer&utm_campaign=client';
+const APP_SIGNUP =
+  'https://app.contextlm.top/register?next=' +
+  encodeURIComponent('/chat') +
+  '&utm_source=portal&utm_medium=footer&utm_campaign=signup&utm_content=footer_link';
 
 export default function Footer() {
   const { t } = useSiteLocale();
@@ -28,23 +25,29 @@ export default function Footer() {
             <span className="text-sm text-text-subtle">© 2026 ContextLM</span>
             {/* GEO freshness：内容更新日期 */}
             <span className="text-xs text-text-subtle/70">
-              {t('内容更新：2026-09-24', 'Updated 2026-09-24')}
+              {t('内容更新：2026-11-06', 'Updated 2026-11-06')}
             </span>
           </div>
 
           <div className="flex items-center gap-5 flex-wrap justify-center">
             <span className="text-xs text-text-subtle">{t('产品', 'Product')}</span>
             <a
-              href={APP_TRIAL}
+              href={APP_SIGNUP}
               className="text-sm font-medium text-text-muted hover:text-accent transition-colors duration-200"
             >
-              {t('进入应用', 'Enter app')}
+              {t('免费注册', 'Create account')}
             </a>
             <a
-              href={APP_CLIENT}
+              href="https://app.contextlm.top/scenarios"
               className="text-sm text-text-subtle hover:text-text-muted transition-colors duration-200"
             >
-              {t('客户端', 'Client')}
+              {t('场景与示例', 'Playbooks & demos')}
+            </a>
+            <a
+              href="https://app.contextlm.top/pricing"
+              className="text-sm text-text-subtle hover:text-text-muted transition-colors duration-200"
+            >
+              {t('定价', 'Pricing')}
             </a>
           </div>
         </div>

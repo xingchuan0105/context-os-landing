@@ -5,15 +5,18 @@ import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import { useSiteLocale } from '@/lib/site-locale';
 
-const APP_TRIAL =
-  'https://app.contextlm.top/login?next=' +
+const APP_SIGNUP =
+  'https://app.contextlm.top/register?next=' +
   encodeURIComponent('/chat') +
-  '&utm_source=portal&utm_medium=hero&utm_campaign=team_trial&utm_content=hero_primary';
+  '&utm_source=portal&utm_medium=hero&utm_campaign=signup&utm_content=hero_primary';
 
 /**
  * Product hero: Context OS as the single gravity — who it serves, what task it
- * completes, real cited-output evidence, one primary CTA. The creator space is
- * a secondary text entry below the CTA.
+ * completes, one primary CTA. The creator space is a secondary text entry
+ * below the CTA.
+ *
+ * 演示区只写“能做什么”的真实任务，不摆未经现场核验的模型回答；可核验的
+ * 真实输出由场景页挂官方公开示例库承担。
  */
 export default function Hero() {
   const { t } = useSiteLocale();
@@ -51,42 +54,55 @@ export default function Hero() {
         </p>
       </div>
 
-      {/* Real output evidence: one cited answer sample */}
+      {/* 任务清单：描述可完成的工作，不伪造模型输出 */}
       <Card hover={false} className="relative w-full max-w-2xl text-left mb-8">
         <p className="text-xs font-medium tracking-wide uppercase text-text-subtle mb-3">
-          {t('示例输出', 'Sample output')}
+          {t('你可以直接做的事', 'What you can do')}
         </p>
-        <p className="text-sm text-text-subtle mb-2">
+        <ul className="space-y-2 text-sm text-text-muted">
+          <li>
+            {t(
+              '上传产品手册，问「退款政策怎么规定」，回答指出原文页码',
+              'Upload a product manual and ask what the refund policy says — the answer points to the page',
+            )}
+          </li>
+          <li>
+            {t(
+              '把同一课题的多篇论文放进一个项目，比较方法、样本与结论的分歧',
+              'Put several papers on one question into a project and compare where method, sample and conclusion diverge',
+            )}
+          </li>
+          <li>
+            {t(
+              '把知识库以只读方式分享给客户或读者，对方无需注册即可提问',
+              'Share the knowledge base read-only with clients or readers — they ask without signing up',
+            )}
+          </li>
+          <li>
+            {t(
+              '通过 MCP 或 API 让 Cursor、Claude 等客户端检索同一个库',
+              'Let Cursor, Claude and other clients search the same library over MCP or the API',
+            )}
+          </li>
+        </ul>
+        <p className="text-xs text-text-subtle mt-4">
           {t(
-            '问：我上传的三篇论文，在方法结论上有什么分歧？',
-            'Q: Where do the three papers I uploaded disagree on method?',
-          )}
+            '每个场景都有可现场提问的公开示例库：',
+            'Every playbook links a public demo library you can question directly:',
+          )}{' '}
+          <a
+            href="https://app.contextlm.top/scenarios"
+            className="text-accent hover:text-accent-hover transition-colors"
+            data-testid="hero-demo-scenarios"
+          >
+            {t('查看场景与示例', 'See playbooks and demos')} →
+          </a>
         </p>
-        <p className="text-sm text-text-primary leading-relaxed mb-4">
-          {t(
-            '答：三篇结论并不一致——A 将提升归因于检索增强 [1]，B 认为主要来自指令微调 [2]，而 C 在相同设置下未能复现该差距 [3]。',
-            'A: They disagree — A attributes the gain to retrieval augmentation [1], B to instruction tuning [2], and C fails to reproduce the gap under the same setup [3].',
-          )}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {[
-            t('[1] 论文-A.pdf · 第 4 页', '[1] paper-A.pdf · p.4'),
-            t('[2] 论文-B.pdf · 第 9 页', '[2] paper-B.pdf · p.9'),
-            t('[3] 论文-C.pdf · 第 12 页', '[3] paper-C.pdf · p.12'),
-          ].map((chip) => (
-            <span
-              key={chip}
-              className="text-xs text-text-muted border border-border-subtle rounded-full px-3 py-1"
-            >
-              {chip}
-            </span>
-          ))}
-        </div>
       </Card>
 
       <div className="relative flex flex-col items-center gap-4">
-        <Button href={APP_TRIAL} size="lg" data-testid="hero-entry-product">
-          {t('免费开始，获得第一条有引用的回答', 'Start free — get your first cited answer')}
+        <Button href={APP_SIGNUP} size="lg" data-testid="hero-cta-signup">
+          {t('免费注册，获得第一条有引用的回答', 'Start free — get your first cited answer')}
         </Button>
         <p className="text-sm text-text-subtle">
           {t('找博客、周报与实验？', 'Looking for the blog, weekly, and experiments?')}{' '}

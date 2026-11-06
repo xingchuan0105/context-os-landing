@@ -4,13 +4,12 @@ import React, { useState, useEffect } from 'react';
 import Button from '@/components/ui/Button';
 import { LangSwitch, useSiteLocale } from '@/lib/site-locale';
 
-const APP_TRIAL =
-  'https://app.contextlm.top/login?next=' +
-  encodeURIComponent('/dashboard') +
-  '&utm_source=portal&utm_medium=nav&utm_campaign=team_trial&utm_content=nav_primary';
-
-const APP_CLIENT =
-  'https://app.contextlm.top/desktop?utm_source=portal&utm_medium=nav&utm_campaign=client&utm_content=nav';
+// 主 CTA 直达注册：新访客读完首页就能开通账号，不必先绕去登录页。
+// 归因口径由 app 侧首触采集（utm + landing_path），此处只负责带上来源参数。
+const APP_SIGNUP =
+  'https://app.contextlm.top/register?next=' +
+  encodeURIComponent('/chat') +
+  '&utm_source=portal&utm_medium=nav&utm_campaign=signup&utm_content=nav_primary';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -62,16 +61,9 @@ export default function Navbar() {
           >
             {t('创作者空间', 'Creator space')}
           </a>
-          <a
-            href={APP_CLIENT}
-            className="text-sm text-text-muted hover:text-text-primary transition-colors duration-200 hidden sm:inline"
-            data-testid="hub-nav-client"
-          >
-            {t('客户端', 'Client')}
-          </a>
           <LangSwitch className="hidden sm:inline-flex items-center" />
-          <Button href={APP_TRIAL} size="sm" data-testid="nav-cta-trial">
-            {t('进入应用', 'Enter app')}
+          <Button href={APP_SIGNUP} size="sm" data-testid="nav-cta-signup">
+            {t('免费注册', 'Create account')}
             <svg
               className="ml-1.5 w-3.5 h-3.5"
               fill="none"

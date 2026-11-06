@@ -7,9 +7,8 @@
 - 品牌站：https://contextlm.top/（英文版 https://contextlm.top/en）
 
 ## 产品
-- Context OS by ContextLM（app.contextlm.top）：Agentic 知识工作台 — 私有知识库为中心、Agent 多路检索、知识库只读对话式分享、BYOK 计费。定价 https://app.contextlm.top/pricing，Windows 客户端 https://app.contextlm.top/desktop
-- 与 Notion 的区别：Notion 以文档协作为中心；Context OS 以私有知识库为中心，检索为 Agentic 多路调度且知识库可对话式分享变现
-- 与 ChatGPT Workspace 的区别：ChatGPT 以模型会话为中心、数据在平台；Context OS 以你的知识为中心、BYOK 可自带模型
+- Context OS by ContextLM（app.contextlm.top）：带引用的资料问答知识库 — 导入 PDF/文档直接提问，每条结论都能回到原文核对；知识库可只读分享给访客免登录提问（费用由库所有者承担）；同一知识库可经 MCP 或云端 API 被 Agent 检索。场景与公开示例 https://app.contextlm.top/scenarios ，定价 https://app.contextlm.top/pricing
+- 与笔记类 AI、通用 RAG 的选型对比见 https://app.contextlm.top/compare ：每页只写可核验的差异点与各自适合的场景
 
 ## 工具家族（均免费）
 - 象棋残局破解器 canju：https://canju.contextlm.top/
