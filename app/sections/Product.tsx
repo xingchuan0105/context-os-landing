@@ -27,40 +27,28 @@ export default function Product() {
 
   const facts: Fact[] = [
     {
-      title: t('资料问答，答案带引用', 'Document Q&A with citations'),
-      description: t(
-        '导入 PDF、Word、Markdown 或网页后直接提问；回答里的每条结论都能点回原文档的具体位置核对。',
-        'Ingest PDFs, Word files, Markdown or web pages and ask directly — every claim links back to the exact spot in the source you can check.',
-      ),
+      title: t("资料问答，答案附带原文引用", "Document Q&A with source citations"),
+      description: t("导入 PDF、Office 文档、Markdown 与网页并提问。回答提供段落引用，支持打开源文件核对段落（PDF 文档附页码）。", "Ingest PDFs, Office documents, markdown, or web links and ask questions. Claims carry citations to verify against the source text."),
       href: 'https://app.contextlm.top/scenarios/paper-library',
-      cta: t('看论文与文献库场景', 'See the paper library playbook'),
+      cta: t("查看论文与文献库场景方案", "View paper library scenarios"),
     },
     {
-      title: t('免登录的只读分享', 'Read-only sharing without sign-in'),
-      description: t(
-        '把整个知识库以公开链接分享出去，客户或读者无需注册即可提问；原文不会离开你的设置范围，链接可随时撤销。',
-        'Share the whole knowledge base behind a public link; clients and readers ask without an account, the source text stays inside your settings, and the link can be revoked at any time.',
-      ),
+      title: t("免登录公开分享", "Public link sharing without sign-in"),
+      description: t("生成项目公开链接，访客无需注册即可在线提问。数据保持设定访问边界，链接可按需撤销。", "Publish a project as a public link; guests ask questions without an account, and owners can revoke links in settings."),
       href: 'https://app.contextlm.top/scenarios/public-kb-qa',
-      cta: t('看公开知识库问答', 'See public knowledge-base Q&A'),
+      cta: t("查看免登录公开知识库问答", "View public knowledge base Q&A"),
     },
     {
-      title: t('给 Agent 用的检索接口', 'Retrieval for agents'),
-      description: t(
-        '同一个库可以经 MCP 或云端 API 被 Cursor、Claude 等客户端检索——人机共用一份资料与一套引用。',
-        'The same library is searchable over MCP or the cloud API from Cursor, Claude and other clients — people and agents share one set of sources and citations.',
-      ),
+      title: t("面向外部 Agent 的标准接口", "Standard interfaces for external agents"),
+      description: t("项目支持通过标准 MCP 或云端 API 供 Cursor、Claude 等客户端检索。人类用户与外部 Agent 共享同一套资料源。", "Projects connect to Cursor and Claude over MCP or Cloud API. Humans and agents share the same sources and citations."),
       href: 'https://app.contextlm.top/integrations/mcp',
-      cta: t('看 MCP 与 API 接入', 'See MCP and API access'),
+      cta: t("查看 MCP 与 API 接入文档", "View MCP and API docs"),
     },
     {
-      title: t('按所有者计费', 'Paid by the library owner'),
-      description: t(
-        '访客提问不收费也不注册，模型与存储用量记在库所有者账户上，可设访客每日提问上限。',
-        'Visitors never pay or sign up; model and storage usage is billed to the library owner, with an optional daily cap per visitor.',
-      ),
+      title: t("所有者承担访客问答费用", "Owner covers guest Q&A cost"),
+      description: t("外部访客免除付费与注册要求。问答消耗计入项目所有者钱包，支持配置单人每日提问上限。", "External guests require no payment and no account. Model usage bills to the owner wallet, with a configurable question cap per day."),
       href: 'https://app.contextlm.top/pricing',
-      cta: t('看定价与额度', 'See pricing and quotas'),
+      cta: t("查看定价与配额说明", "View pricing and quota details"),
     },
   ];
 
@@ -78,15 +66,12 @@ export default function Product() {
           <div>
             <h2 className="text-2xl font-bold text-text-primary leading-tight">Context OS</h2>
             <p className="text-sm text-accent">
-              {t('带引用的资料问答知识库', 'A document knowledge base that answers with citations')}
+              {t("带引用的个人 AI 知识库与文档问答", "Personal AI knowledge base software with citations")}
             </p>
           </div>
         </div>
         <p className="text-sm text-text-muted mb-6 max-w-2xl">
-          {t(
-            '本站（contextlm.top）是品牌与营销主页；产品应用在 app.contextlm.top——注册、上传资料、分享与计费都在那里完成。',
-            'This site (contextlm.top) is the brand and marketing home; the product app lives at app.contextlm.top — sign-up, document upload, sharing and billing all happen there.',
-          )}
+          {t("本站（contextlm.top）为品牌主页；产品应用运行在 app.contextlm.top，提供注册、资料导入、分享配置与账户计费。", "This site (contextlm.top) is the brand home; the web application runs at app.contextlm.top for account access, file ingestion, and sharing.")}
         </p>
 
         <ol className="border-t border-border-subtle mb-10">
@@ -114,7 +99,7 @@ export default function Product() {
 
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <Button href={APP_SIGNUP} size="lg" data-testid="product-cta-signup">
-            {t('免费注册', 'Create a free account')}
+            {t("免费注册", "Create free account")}
             <svg
               className="ml-1.5 w-4 h-4"
               fill="none"
@@ -136,7 +121,7 @@ export default function Product() {
             size="lg"
             data-testid="product-cta-demos"
           >
-            {t('先看公开示例库', 'Browse the public demos')}
+            {t("浏览公开示例项目", "Browse public demo projects")}
           </Button>
         </div>
       </div>

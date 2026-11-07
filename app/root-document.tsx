@@ -12,21 +12,21 @@ const COPY = {
     htmlLang: 'zh-CN',
     ogLocale: 'zh_CN',
     path: '/',
-    title: 'ContextLM — 带引用的 AI 资料问答知识库',
+    title: 'ContextLM — 个人 AI 知识库与文档问答',
     description:
-      'ContextLM 相信 AI + Men：以人工智能增益大众的知识、创造与自由表达。旗下 Context OS 把私有资料变成带引用的 AI 知识库：导入文档直接提问，每条结论都能回到原文核对，可只读分享给读者免登录提问，也可经 MCP 或 API 接入 Agent。另有开发者邢川的创作者空间。',
+      'ContextLM 倡导以人工智能增益大众知识、创作与表达。旗下 Context OS 个人知识库软件支持导入私有资料提问，提供原文引用核对（PDF 文档附页码）；支持生成免登录公开链接供外部读者提问，并提供标准 MCP 与云端 API 供 Cursor、Claude 等外部 Agent 检索。',
     ogDescription:
-      '把私有资料变成带引用的 AI 知识库：导入文档直接提问、逐条回原文核对、只读分享免登录提问、MCP/API 接入 Agent。',
+      '将私有文档构建为带引用的个人 AI 知识库：资料问答与原文核对、免登录公开分享、标准 MCP 与 API 接口接入 Agent。',
   },
   en: {
     htmlLang: 'en',
     ogLocale: 'en_US',
     path: '/en',
-    title: 'ContextLM — a document knowledge base that answers with citations',
+    title: 'ContextLM — Personal AI Knowledge Base Software with Citations',
     description:
-      'ContextLM believes in AI + Men: AI that amplifies human knowledge, creation and free expression. Its product Context OS turns private documents into an AI knowledge base that answers with citations — ask directly, check every claim against the source, share read-only so readers ask without signing up, and connect agents over MCP or the API.',
+      'ContextLM develops AI tools for human knowledge, creation, and expression. Context OS turns private documents into a personal AI knowledge base with citations: ingest files, verify claims against source text, publish links for guest questions without account registration, and connect external agents over MCP or Cloud API.',
     ogDescription:
-      'Turn private documents into an AI knowledge base that answers with citations: cited Q&A, read-only sharing without sign-up, MCP and API access for agents.',
+      'Turn private documents into a personal AI knowledge base with citations: cited document Q&A, public links without account registration, and MCP or Cloud API access for external agents.',
   },
 } as const;
 
