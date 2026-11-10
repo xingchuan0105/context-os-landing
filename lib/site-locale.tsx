@@ -31,16 +31,15 @@ export function LangSwitch({ className = '' }: { className?: string }) {
     <a
       href={href}
       hrefLang={target === 'zh' ? 'zh-CN' : 'en'}
-      aria-current={lang === target ? 'true' : undefined}
-      className={`text-sm px-1 ${lang === target ? 'text-text-primary font-semibold' : 'text-text-muted'}`}
+      aria-current={lang === target ? 'page' : undefined}
+      className={lang === target ? 'language-current' : ''}
     >
       {label}
     </a>
   );
   return (
-    <span className={className} role="group" aria-label="Language">
+    <span className={`language-switch ${className}`.trim()} role="group" aria-label="Language">
       {item('zh', '/', '中文')}
-      <span className="text-text-subtle mx-0.5">|</span>
       {item('en', '/en', 'EN')}
     </span>
   );

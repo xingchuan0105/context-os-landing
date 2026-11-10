@@ -1,86 +1,49 @@
 import React from 'react';
-import { fetchLatestPosts, formatDate, GhostPost } from '@/lib/ghost';
-import Card from '@/components/ui/Card';
-import Badge from '@/components/ui/Badge';
+import { fetchLatestPosts, formatDate, type GhostPost } from '@/lib/ghost';
+import type { SiteLang } from '@/lib/site-locale';
 
-function PostCard({ post }: { post: GhostPost }) {
+function PostArticle({ post, lang, lead = false }: { post: GhostPost; lang: SiteLang; lead?: boolean }) {
   return (
-    <a
-      href={post.url}
-      className="block group"
-    >
-      <Card className="h-full flex flex-col">
-        <div className="flex flex-wrap gap-2 mb-3">
-          {post.tags?.slice(0, 2).map((tag) => (
-            <Badge key={tag.name}>{tag.name}</Badge>
-          ))}
-        </div>
-        <h3 className="text-base font-semibold text-text-primary mb-2 group-hover:text-accent transition-colors duration-200 line-clamp-2">
-          {post.title}
-        </h3>
-        <p className="text-sm text-text-muted leading-relaxed mb-4 line-clamp-3 flex-grow">
-          {post.excerpt || '暂无摘要'}
-        </p>
-        <time className="text-xs text-text-subtle">
-          {formatDate(post.published_at)}
-        </time>
-      </Card>
-    </a>
+    <article className={lead ? 'post-article post-lead' : 'post-article'}>
+      <time dateTime={post.published_at}>{formatDate(post.published_at, lang)}</time>
+      <h3><a href={post.url}>{post.title}</a></h3>
+      <p>{post.excerpt || (lang === 'zh' ? '暂无摘要，打开博客阅读全文。' : 'No summary is available. Open the blog to read the essay.')}</p>
+    </article>
   );
 }
 
-function EmptyState() {
+function EmptyState({ lang }: { lang: SiteLang }) {
   return (
-    <div className="col-span-full text-center py-12 space-y-3">
-      <p className="text-text-muted">暂无文章 · 方法论与案例正在写入博客</p>
+    <div className="posts-empty" role="status">
+      <p>{lang === 'zh' ? '暂时未能载入文章。方法、观察与案例仍在博客持续发布。' : 'Articles could not be loaded here. New essays remain available on the blog.'}</p>
+      <a href="https://blog.contextlm.top">{lang === 'zh' ? '直接访问博客' : 'Open the blog directly'}</a>
       <a
         href="https://app.contextlm.top/login?next=%2Fdashboard&utm_source=portal&utm_medium=blog_empty&utm_campaign=team_trial"
-        className="text-sm text-accent hover:text-accent-hover transition-colors"
       >
-        先开始体验 →
+        {lang === 'zh' ? '先开始体验 Context OS' : 'Try Context OS first'}
       </a>
     </div>
   );
 }
 
-export default async function LatestPosts() {
+export default async function LatestPosts({ lang }: { lang: SiteLang }) {
   const posts = await fetchLatestPosts(3);
 
   return (
-    <section className="py-20 px-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-12">
-          <h2 className="text-2xl font-bold text-text-primary">
-            最新文章
-          </h2>
-          <a
-            href="https://blog.contextlm.top"
-            className="text-sm text-accent hover:text-accent-hover transition-colors duration-200 inline-flex items-center gap-1"
-          >
-            查看全部文章
-            <svg
-              className="w-3.5 h-3.5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M14 5l7 7m0 0l-7 7m7-7H3"
-              />
-            </svg>
-          </a>
+    <section id="latest" className="latest-posts section-space">
+      <div className="site-container">
+        <div className="section-heading split-heading">
+          <h2>{lang === 'zh' ? '最新文章' : 'Latest essays'}</h2>
+          <a className="text-link" href="https://blog.contextlm.top">{lang === 'zh' ? '查看全部文章' : 'View all essays'}</a>
         </div>
-
         {posts.length === 0 ? (
-          <EmptyState />
+          <EmptyState lang={lang} />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {posts.map((post) => (
-              <PostCard key={post.id} post={post} />
-            ))}
+          <div className="magazine-grid">
+            <PostArticle post={posts[0]} lang={lang} lead />
+            <div className="post-index">
+              {posts.slice(1).map((post) => <PostArticle key={post.id} post={post} lang={lang} />)}
+            </div>
           </div>
         )}
       </div>

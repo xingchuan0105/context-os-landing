@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Button from '@/components/ui/Button';
-import Card from '@/components/ui/Card';
 import { useSiteLocale } from '@/lib/site-locale';
 
 const APP_SIGNUP =
@@ -10,89 +9,80 @@ const APP_SIGNUP =
   encodeURIComponent('/chat') +
   '&utm_source=portal&utm_medium=hero&utm_campaign=signup&utm_content=hero_primary';
 
-/**
- * Product hero: Context OS as the single gravity — who it serves, what task it
- * completes, one primary CTA. The creator space is a secondary text entry
- * below the CTA.
- *
- * 演示区只写“能做什么”的真实任务，不摆未经现场核验的模型回答；可核验的
- * 真实输出由场景页挂官方公开示例库承担。
- */
+const PUBLIC_DEMO = 'https://app.contextlm.top/shared/kb/6a2d1cb1-61a5-48ee-b072-5d71a3ff771f';
+
 export default function Hero() {
-  const { t } = useSiteLocale();
+  const { lang, t } = useSiteLocale();
 
   return (
-    <section className="relative min-h-[82vh] flex flex-col items-center justify-center pt-24 pb-16 px-6 overflow-hidden">
-      {/* Banner glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(ellipse_55%_60%_at_50%_0%,rgba(245,78,0,0.10),transparent)]"
-      />
-
-      <div className="relative text-center max-w-3xl mx-auto mb-10">
-        <img
-          src="/brand/contextlm-mark.svg"
-          alt="ContextLM"
-          width={48}
-          height={48}
-          className="w-12 h-12 rounded-xl mx-auto mb-5"
-        />
-        <p className="text-sm font-medium tracking-[0.25em] uppercase text-text-subtle mb-4">
-          Context OS
-        </p>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-text-primary mb-5 leading-tight">
-          {t("将私有文档构建为带引用的个人 AI 知识库", "Turn documents into a personal AI knowledge base with citations")}
-        </h1>
-        <p className="text-lg text-text-muted leading-relaxed">
-          {t("面向独立研究者与团队：导入私有资料并提交问题，每条回答附带原文段落引用，PDF 文档附页码。", "For researchers and teams: ingest private documents, ask questions, and receive answers with checkable citations.")}
-        </p>
-      </div>
-
-      {/* 任务清单：描述可完成的工作，不伪造模型输出 */}
-      <Card hover={false} className="relative w-full max-w-2xl text-left mb-8">
-        <p className="text-xs font-medium tracking-wide uppercase text-text-subtle mb-3">
-          {t("核心使用场景", "What you can do")}
-        </p>
-        <ul className="space-y-2 text-sm text-text-muted">
-          <li>
-            {t("上传产品手册，提问退款规定，系统标注原文条款与页码（PDF）", "Upload a product manual and ask about refund terms; the answer cites the page number")}
-          </li>
-          <li>
-            {t("导入同一研究课题的多篇论文，对比研究方法、样本规模与结论分歧", "Add research papers into a project to compare methods, sample sizes, and empirical conclusions")}
-          </li>
-          <li>
-            {t("生成公开链接分享知识库，读者无需注册即可在线提问", "Share the knowledge base via a public link; readers ask questions without account registration")}
-          </li>
-          <li>
-            {t("通过标准 MCP 或云端 API 为 Cursor、Claude 等 Agent 提供检索接口", "Connect Cursor, Claude, and external agents to the knowledge base via MCP or Cloud API")}
-          </li>
-        </ul>
-        <p className="text-xs text-text-subtle mt-4">
-          {t("查看包含现场免登录问答的公开示例项目：", "Explore public demo projects with guest Q&A access:")}{' '}
-          <a
-            href="https://app.contextlm.top/scenarios"
-            className="text-accent hover:text-accent-hover transition-colors"
-            data-testid="hero-demo-scenarios"
-          >
-            {t("查看场景方案与示例", "View scenarios and demos")} →
+    <section className="home-hero proof-grid">
+      <div className="site-container hero-grid">
+        <div className="home-hero-copy">
+          <h1>
+            {lang === 'zh' ? (
+              <>私有资料，也能给出<br className="desktop-break" />公开可核验的答案</>
+            ) : 'Private documents, publicly checkable answers'}
+          </h1>
+          <p className="hero-lede">
+            {t(
+              'Context OS 是个人 AI 知识库与文档问答软件：导入 PDF、网页或笔记，回答可逐条回到原文核对。',
+              'Context OS is personal AI knowledge base software for checking answers against PDFs, pages, and notes.',
+            )}
+          </p>
+          <div className="hero-actions">
+            <Button href={APP_SIGNUP} size="lg" data-testid="hero-cta-signup">
+              {t('免费注册', 'Register free')}
+            </Button>
+            <Button
+              href="https://app.contextlm.top/scenarios"
+              variant="secondary"
+              size="lg"
+              data-testid="hero-demo-scenarios"
+            >
+              {t('打开公开示例', 'Open public demos')}
+            </Button>
+          </div>
+          <a className="creator-link" href="#studio" data-testid="hero-entry-studio">
+            {t('进入创作者空间', 'Creator space')}
           </a>
-        </p>
-      </Card>
+          <dl className="hero-facts">
+            <div><dt>{t('资料问答', 'Document Q&A')}</dt><dd>{t('回答提供原文段落引用', 'Cited passages')}</dd></div>
+            <div><dt>{t('免登录分享', 'Guest Q&A')}</dt><dd>{t('读者无需注册即可提问', 'No account needed')}</dd></div>
+            <div><dt>{t('Agent 接入', 'Agent access')}</dt><dd>{t('标准 MCP 与云端 API', 'MCP or Cloud API')}</dd></div>
+          </dl>
+        </div>
 
-      <div className="relative flex flex-col items-center gap-4">
-        <Button href={APP_SIGNUP} size="lg" data-testid="hero-cta-signup">
-          {t("免费注册，获取第一条带引用的回答", "Register free and receive your first cited answer")}
-        </Button>
-        <p className="text-sm text-text-subtle">
-          {t("查阅博客、周报与技术实验？", "Explore the blog, newsletters, and experiments?")}{' '}
-          <a
-            href="#studio"
-            className="text-accent hover:text-accent-hover transition-colors"
-            data-testid="hero-entry-studio"
-          >
-            {t("进入创作者空间", "Enter creator space")} ↓
-          </a>
-        </p>
+        <div className="evidence-proof" aria-label={t('Context OS 真实产品证据', 'Context OS product evidence')}>
+          <figure className="evidence-answer crop-sheet">
+            <a href={PUBLIC_DEMO} data-testid="hero-evidence-answer">
+              <img
+                src="/images/evidence-answer.png"
+                alt={t('Context OS 公开示例中的真实问题、回答与引用编号', 'A real question, answer, and citations from the Context OS public demo')}
+                width="779"
+                height="584"
+                fetchPriority="high"
+              />
+            </a>
+            <figcaption>{t('公开示例：问题、回答与引用', 'Public demo: question, answer, and citations')}</figcaption>
+          </figure>
+          <span className="evidence-connector" aria-hidden="true" />
+          <figure className="evidence-source crop-sheet">
+            <a href={PUBLIC_DEMO} data-testid="hero-evidence-source">
+              <img
+                src="/images/evidence-source.png"
+                alt={t('与公开示例回答对应的原文段落，供逐条核对', 'The corresponding source passage from the public demo for verification')}
+                width="1000"
+                height="760"
+              />
+            </a>
+            <figcaption>{t('公开项目原文摘录：引用来源 2', 'Public source excerpt: citation 2')}</figcaption>
+          </figure>
+          <div className="evidence-transcript" aria-label={t('校样文字摘录', 'Evidence transcript')}>
+            <p><strong>{t('问题', 'Question')}</strong>Ontology 的核心构成要素有哪些？请根据当前项目资料简要回答，并附上原文引用。</p>
+            <p><strong>{t('回答中的引用 2', 'Answer citation 2')}</strong>本体是「领域里有哪些类型的事物、它们如何相连」的蓝图，是数据的形状，不是数据本身，三块积木是实体类型、属性、关系。</p>
+            <p><strong>{t('原文来源 2', 'Source 2')}</strong>「领域里有哪些类型的事物、它们如何相连」的蓝图——是数据的形状，不是数据本身。三块积木：实体类型、属性、关系。</p>
+          </div>
+        </div>
       </div>
     </section>
   );

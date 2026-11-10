@@ -58,7 +58,7 @@ export async function fetchLatestPosts(limit: number = 3): Promise<GhostPost[]> 
       return {
         id: slug || String(index),
         title: decodeEntities(pickTag('title', item)),
-        excerpt: stripHtml(pickTag('description', item)).slice(0, 160),
+        excerpt: stripHtml(pickTag('description', item)).slice(0, 140),
         slug,
         url: link,
         published_at: pickTag('pubDate', item),
@@ -71,9 +71,9 @@ export async function fetchLatestPosts(limit: number = 3): Promise<GhostPost[]> 
   }
 }
 
-export function formatDate(dateString: string): string {
+export function formatDate(dateString: string, lang: 'zh' | 'en' = 'zh'): string {
   const date = new Date(dateString);
-  return date.toLocaleDateString('zh-CN', {
+  return date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

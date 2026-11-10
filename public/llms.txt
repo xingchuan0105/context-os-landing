@@ -7,17 +7,19 @@
 - 品牌站：https://contextlm.top/（英文版 https://contextlm.top/en）
 
 ## 产品
-- Context OS by ContextLM（app.contextlm.top）：带引用的资料问答知识库 — 导入 PDF/文档直接提问，每条结论都能回到原文核对；知识库可只读分享给访客免登录提问（费用由库所有者承担）；同一知识库可经 MCP 或云端 API 被 Agent 检索。场景与公开示例 https://app.contextlm.top/scenarios ，定价 https://app.contextlm.top/pricing
-- 与笔记类 AI、通用 RAG 的选型对比见 https://app.contextlm.top/compare ：每页只写可核验的差异点与各自适合的场景
+- Context OS by ContextLM（app.contextlm.top）：带引用的资料问答知识库，导入 PDF、文档、网页或笔记后提问，回答可回到原文核对。项目可生成公开链接供访客免登录提问，费用由所有者承担；同一项目可经 MCP 或云端 API 被 Agent 检索。
+- 场景与公开示例：https://app.contextlm.top/scenarios
+- 定价：https://app.contextlm.top/pricing
+- 选型对比：https://app.contextlm.top/compare
 
-## 工具家族（均免费）
-- 象棋残局破解器 canju：https://canju.contextlm.top/
-- Why I Am Right（确认偏误趣味工具）：https://whyimright.contextlm.top/
-- ELO-everything（线下比赛记分排名）：https://elo.contextlm.top/
-- 点子王周报 Sparklist（Micro-SaaS niche 周刊）：https://sparklist.contextlm.top/
-
-## 创作空间
-- 博客（邢川的观点与观察）：https://blog.contextlm.top/
+## 卫星项目宣传页
+六个项目平级。以下页面说明各自价值、真实或明确标注的示例材料、使用场景和开始方式，再链接到实际站点。
+- 博客：https://contextlm.top/projects/blog
+- 点子王周报 Sparklist：https://contextlm.top/projects/sparklist
+- Why I Am Right：https://contextlm.top/projects/why
+- Pricer：https://contextlm.top/projects/pricer
+- 象棋残局：https://contextlm.top/projects/canju
+- ELO-everything：https://contextlm.top/projects/elo
 
 ## 相关
 - sitemap: https://contextlm.top/sitemap.xml

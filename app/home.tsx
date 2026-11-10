@@ -5,20 +5,21 @@ import Vision from './sections/Vision';
 import Product from './sections/Product';
 import Studio from './sections/Studio';
 import LatestPosts from './sections/LatestPosts';
-import Social from './sections/Social';
 import Footer from './sections/Footer';
+import type { SiteLang } from '@/lib/site-locale';
 
-export default function Home() {
+export default function Home({ lang }: { lang: SiteLang }) {
   return (
-    <main className="min-h-screen bg-bg-primary">
+    <>
       <Navbar />
-      <Hero />
-      <Vision />
-      <Product />
-      <Studio />
-      <LatestPosts />
-      <Social />
+      <main id="main-content">
+        <Hero />
+        <Product />
+        <Vision />
+        <Studio />
+        <LatestPosts lang={lang} />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

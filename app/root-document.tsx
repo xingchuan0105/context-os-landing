@@ -1,7 +1,16 @@
 import type { Metadata } from 'next';
+import { Hedvig_Letters_Serif } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
 import './globals.css';
 import { Providers } from './providers';
 import type { SiteLang } from '@/lib/site-locale';
+
+const hedvig = Hedvig_Letters_Serif({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-hedvig',
+  display: 'swap',
+});
 
 export const SITE_URL = 'https://contextlm.top';
 const ORG_ID = `${SITE_URL}/#org`;
@@ -14,7 +23,7 @@ const COPY = {
     path: '/',
     title: 'ContextLM — 个人 AI 知识库与文档问答',
     description:
-      'ContextLM 倡导以人工智能增益大众知识、创作与表达。旗下 Context OS 个人知识库软件支持导入私有资料提问，提供原文引用核对（PDF 文档附页码）；支持生成免登录公开链接供外部读者提问，并提供标准 MCP 与云端 API 供 Cursor、Claude 等外部 Agent 检索。',
+      'ContextLM 倡导以人工智能增益大众知识、创作与表达。旗下 Context OS 个人知识库软件支持导入私有资料提问，提供原文引用核对；支持生成免登录公开链接供外部读者提问，并提供标准 MCP 与云端 API 供 Cursor、Claude 等外部 Agent 检索。',
     ogDescription:
       '将私有文档构建为带引用的个人 AI 知识库：资料问答与原文核对、免登录公开分享、标准 MCP 与 API 接口接入 Agent。',
   },
@@ -111,7 +120,7 @@ export function RootDocument({ lang, children }: { lang: SiteLang; children: Rea
   };
 
   return (
-    <html lang={COPY[lang].htmlLang} data-theme="dark">
+    <html lang={COPY[lang].htmlLang} data-theme="light" className={`${GeistSans.variable} ${hedvig.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
