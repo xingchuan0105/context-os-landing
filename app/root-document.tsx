@@ -21,21 +21,21 @@ const COPY = {
     htmlLang: 'zh-CN',
     ogLocale: 'zh_CN',
     path: '/',
-    title: 'ContextLM — 个人 AI 知识库与文档问答',
+    title: 'ContextLM — 全能个人 AI 知识库',
     description:
-      'ContextLM 倡导以人工智能增益大众知识、创作与表达。旗下 Context OS 个人知识库软件支持导入私有资料提问，提供原文引用核对；支持生成免登录公开链接供外部读者提问，并提供标准 MCP 与云端 API 供 Cursor、Claude 等外部 Agent 检索。',
+      'ContextLM 倡导以人工智能增益大众知识、创作与表达。旗下 Context OS 是全能个人 AI 知识库：Chat / RAG / WebSearch、MCP / 云端 API、本地 MCP 与云托管，支持公开分享与按量计费。',
     ogDescription:
-      '将私有文档构建为带引用的个人 AI 知识库：资料问答与原文核对、免登录公开分享、标准 MCP 与 API 接口接入 Agent。',
+      '一个项目，装下你的全部知识工作：Chat / RAG / WebSearch、MCP / 云端 API、本地 MCP 与云托管。',
   },
   en: {
     htmlLang: 'en',
     ogLocale: 'en_US',
     path: '/en',
-    title: 'ContextLM — Personal AI Knowledge Base Software with Citations',
+    title: 'ContextLM — Your All-in-One Personal AI Knowledge Base',
     description:
-      'ContextLM develops AI tools for human knowledge, creation, and expression. Context OS turns private documents into a personal AI knowledge base with citations: ingest files, verify claims against source text, publish links for guest questions without account registration, and connect external agents over MCP or Cloud API.',
+      'ContextLM develops AI tools for human knowledge, creation, and expression. Context OS is an all-in-one personal AI knowledge base: Chat / RAG / WebSearch, MCP / Cloud API, Local MCP or cloud hosting, public sharing, and pay-as-you-go pricing.',
     ogDescription:
-      'Turn private documents into a personal AI knowledge base with citations: cited document Q&A, public links without account registration, and MCP or Cloud API access for external agents.',
+      'One project for all your knowledge work: Chat / RAG / WebSearch, MCP / Cloud API, Local MCP or cloud hosting.',
   },
 } as const;
 
@@ -95,7 +95,7 @@ export function RootDocument({ lang, children }: { lang: SiteLang; children: Rea
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon.svg`,
     description:
-      'ContextLM 相信 AI + Men：以人工智能增益大众的知识、创造与自由表达。旗下产品 Context OS 把私有资料变成带引用、可核对的 AI 知识库。',
+      'ContextLM 相信 AI + Men：以人工智能增益大众的知识、创造与自由表达。旗下产品 Context OS 以 Jev 编译式检索为机制，提供 Chat / RAG / WebSearch、MCP / 云端 API、本地 MCP 与云托管的全能个人知识库。',
     founder: {
       '@type': 'Person',
       '@id': FOUNDER_ID,

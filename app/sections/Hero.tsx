@@ -20,13 +20,13 @@ export default function Hero() {
         <div className="home-hero-copy">
           <h1>
             {lang === 'zh' ? (
-              <>私有资料，也能给出<br className="desktop-break" />公开可核验的答案</>
-            ) : 'Private documents, publicly checkable answers'}
+              <>一个项目，<br className="desktop-break" />装下你的全部知识工作</>
+            ) : 'One project for all your knowledge work'}
           </h1>
           <p className="hero-lede">
             {t(
-              'Context OS 是个人 AI 知识库与文档问答软件：导入 PDF、网页或笔记，回答可逐条回到原文核对。',
-              'Context OS is personal AI knowledge base software for checking answers against PDFs, pages, and notes.',
+              '全能个人知识库：Chat / RAG / WebSearch，MCP / 云端 API，本地 MCP 与云托管自由选择。公开分享，按量计费。',
+              'The all-in-one personal AI knowledge base: Chat / RAG / WebSearch, MCP / Cloud API, Local MCP or cloud hosting. Share publicly and pay as you go.',
             )}
           </p>
           <div className="hero-actions">
@@ -46,9 +46,9 @@ export default function Hero() {
             {t('进入创作者空间', 'Creator space')}
           </a>
           <dl className="hero-facts">
-            <div><dt>{t('资料问答', 'Document Q&A')}</dt><dd>{t('回答提供原文段落引用', 'Cited passages')}</dd></div>
-            <div><dt>{t('免登录分享', 'Guest Q&A')}</dt><dd>{t('读者无需注册即可提问', 'No account needed')}</dd></div>
-            <div><dt>{t('Agent 接入', 'Agent access')}</dt><dd>{t('标准 MCP 与云端 API', 'MCP or Cloud API')}</dd></div>
+            <div><dt>{t('三种交互', 'Three modes')}</dt><dd>{t('Chat / RAG / WebSearch', 'Chat / RAG / WebSearch')}</dd></div>
+            <div><dt>{t('两种运行方式', 'Two ways to run')}</dt><dd>{t('本地 MCP / 云托管', 'Local MCP / cloud hosting')}</dd></div>
+            <div><dt>{t('开放接口', 'Open interfaces')}</dt><dd>{t('MCP / 云端 API', 'MCP / Cloud API')}</dd></div>
           </dl>
         </div>
 
