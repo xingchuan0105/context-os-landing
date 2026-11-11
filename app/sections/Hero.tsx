@@ -48,11 +48,6 @@ export default function Hero() {
           <a className="creator-link" href="#studio" data-testid="hero-entry-studio">
             {t('进入创作者空间', 'Creator space')}
           </a>
-          <dl className="hero-facts">
-            <div><dt>{t('三种交互', 'Three modes')}</dt><dd>{t('Chat / RAG / WebSearch', 'Chat / RAG / WebSearch')}</dd></div>
-            <div><dt>{t('两种运行方式', 'Two ways to run')}</dt><dd>{t('本地 MCP / 云托管', 'Local MCP / cloud hosting')}</dd></div>
-            <div><dt>{t('开放接口', 'Open interfaces')}</dt><dd>{t('MCP / 云端 API', 'MCP / Cloud API')}</dd></div>
-          </dl>
         </div>
 
         <figure className="evidence-shot">
@@ -62,11 +57,17 @@ export default function Hero() {
               'Context OS 聊天空态：当前项目与资料范围在前，示例问题可直接开始',
               'The Context OS chat empty state: current project and source scope first, with example prompts to start',
             )}
-            width={1200}
-            height={462}
+            width={1400}
+            height={700}
             loading="eager"
           />
         </figure>
+
+            <dl className="hero-facts">
+              <div><dt>{t('三种交互', 'Three modes')}</dt><dd>{t('Chat / RAG / WebSearch', 'Chat / RAG / WebSearch')}</dd></div>
+              <div><dt>{t('两种运行方式', 'Two ways to run')}</dt><dd>{t('本地 MCP / 云托管', 'Local MCP / cloud hosting')}</dd></div>
+              <div><dt>{t('开放接口', 'Open interfaces')}</dt><dd>{t('MCP / 云端 API', 'MCP / Cloud API')}</dd></div>
+            </dl>
       </div>
     </section>
   );
