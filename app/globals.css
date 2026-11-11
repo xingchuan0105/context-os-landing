@@ -518,9 +518,9 @@ html[lang="en"] .home-hero h1 {
 }
 
 .evidence-shot {
-  width: 100%;
-  max-width: 1080px;
-  margin: var(--space-2xl) auto 0;
+  grid-column: 7 / span 6;
+  min-width: 0;
+  margin: 0;
   overflow: hidden;
   border: 1px solid var(--color-rule);
   border-radius: 12px;
@@ -1910,24 +1910,17 @@ html[lang="en"] .home-hero h1 {
   color: var(--color-ink);
 }
 
-@media (max-width: 700px) {
-  .evidence-shot img {
-    max-height: 360px;
-    object-fit: cover;
-    object-position: top;
+@media (max-width: 960px) {
+  .evidence-shot {
+    grid-column: 1 / -1;
+    max-width: 520px;
+    margin-top: var(--space-xl);
   }
 }
 
-/* 首屏改为上下结构：文案在上、真实产品截图整幅在下，截图才可读 */
-.home-hero {
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-}
-
+/* 首屏：文案在左，聊天空态小图在右 */
 .home-hero .home-hero-copy {
-  grid-column: 1 / -1;
-  max-width: 820px;
+  grid-column: 1 / span 6;
 }
 
 /* 中文首屏标题在手机上也保持整行，字号按 320 宽度收敛 */

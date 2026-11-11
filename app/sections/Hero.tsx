@@ -55,27 +55,18 @@ export default function Hero() {
           </dl>
         </div>
 
-      </div>
-
-      <div className="site-container">
-          <figure className="evidence-shot">
-            <img
-              src="/images/evidence-answer.png"
-              alt={t(
-                'Context OS 公开示例项目中的真实问答：问题、带编号的原文引用与资料来源列表',
-                'A real Q&A from the Context OS public demo: the question, numbered citations, and the source list',
-              )}
-              width={1920}
-              height={1230}
-              loading="eager"
-            />
-            <figcaption>
-              {t(
-                '公开示例项目 · Ontology 教学/工程实践 · 85 篇资料，回答逐条标注原文引用',
-                'Public demo project · Ontology teaching and practice · 85 sources, every claim cited to the original text',
-              )}
-            </figcaption>
-          </figure>
+        <figure className="evidence-shot">
+          <img
+            src="/images/empty-state.png"
+            alt={t(
+              'Context OS 聊天空态：当前项目与资料范围在前，示例问题可直接开始',
+              'The Context OS chat empty state: current project and source scope first, with example prompts to start',
+            )}
+            width={1200}
+            height={462}
+            loading="eager"
+          />
+        </figure>
       </div>
     </section>
   );
