@@ -54,11 +54,11 @@ export default function Hero() {
           <img
             src="/images/empty-state.png"
             alt={t(
-              'Context OS 聊天空态：当前项目与资料范围在前，示例问题可直接开始',
-              'The Context OS chat empty state: current project and source scope first, with example prompts to start',
+              'Context OS 公开项目工作台：左侧是项目与 85 份资料范围，右侧是访客提问输入框',
+              'The Context OS public project workspace: the project and its 85 sources on the left, the guest question input on the right',
             )}
             width={1400}
-            height={700}
+            height={980}
             loading="eager"
           />
         </figure>
