@@ -1940,3 +1940,42 @@ html[lang="en"] .home-hero h1 {
     white-space: nowrap;
   }
 }
+
+/* 项目清单：窄屏单列，标题不再从词中间断开（Why I Am Righ/t、ELO-everyth/ing） */
+.satellite-list h3 {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+
+@media (max-width: 960px) {
+  .satellite-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .satellite-list li:nth-child(odd) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .satellite-list a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+    min-height: 0;
+    padding: var(--space-lg);
+  }
+
+  .satellite-list span {
+    grid-column: 1;
+  }
+
+  .satellite-list h3 {
+    font-size: 1.4rem;
+  }
+}
+
+/* 固定页头下的锚点落位：标题不能被 72px 页头盖住 */
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-sm));
+}
