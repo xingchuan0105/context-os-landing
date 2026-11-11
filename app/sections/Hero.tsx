@@ -20,7 +20,10 @@ export default function Hero() {
         <div className="home-hero-copy">
           <h1>
             {lang === 'zh' ? (
-              <>一个项目，<br className="desktop-break" />装下你的全部知识工作</>
+              <>
+                <span className="hero-line">一个项目，</span>
+                <span className="hero-line">装下你的全部知识工作</span>
+              </>
             ) : 'One project for all your knowledge work'}
           </h1>
           <p className="hero-lede">
@@ -55,33 +58,29 @@ export default function Hero() {
         <div className="evidence-proof" aria-label={t('Context OS 真实产品证据', 'Context OS product evidence')}>
           <figure className="evidence-answer crop-sheet">
             <a href={PUBLIC_DEMO} data-testid="hero-evidence-answer">
-              <img
-                src="/images/evidence-answer.png"
-                alt={t('Context OS 公开示例中的真实问题、回答与引用编号', 'A real question, answer, and citations from the Context OS public demo')}
-                width="779"
-                height="584"
-                fetchPriority="high"
-              />
+              <p className="evidence-q">{t('问：Ontology 的核心构成要素有哪些？', 'Q: What are the core building blocks of an ontology?')}</p>
+              <p className="evidence-a">
+                {t(
+                  '答：这批资料里 Ontology 有三种用法，构成要素随视角不同；三套词汇可以对齐，但不要混成一个词。',
+                  'A: In this corpus ontology has three uses; the building blocks vary by vantage point, and the three vocabularies can be aligned without collapsing into one word.',
+                )}
+              </p>
+              <span className="evidence-caption">{t('公开示例：回答与引用', 'Public demo: answer and citations')}</span>
             </a>
-            <figcaption>{t('公开示例：问题、回答与引用', 'Public demo: question, answer, and citations')}</figcaption>
           </figure>
-          <span className="evidence-connector" aria-hidden="true" />
           <figure className="evidence-source crop-sheet">
             <a href={PUBLIC_DEMO} data-testid="hero-evidence-source">
-              <img
-                src="/images/evidence-source.png"
-                alt={t('与公开示例回答对应的原文段落，供逐条核对', 'The corresponding source passage from the public demo for verification')}
-                width="1000"
-                height="760"
-              />
+              <p className="evidence-quote">
+                {t(
+                  '「领域里有哪些类型的事物、它们如何相连」的蓝图——是数据的形状，不是数据本身。三块积木：实体类型、属性、关系。',
+                  'A blueprint of which kinds of things exist in a domain and how they connect — the shape of the data, not the data itself. Three building blocks: entity types, properties, relations.',
+                )}
+              </p>
+              <span className="evidence-caption">
+                {t('对应原文段落 · wiki__Synthesis__三类 Ontology 视角对照.md', 'Corresponding source passage · wiki__Synthesis__three-ontology-views.md')}
+              </span>
             </a>
-            <figcaption>{t('公开项目原文摘录：引用来源 2', 'Public source excerpt: citation 2')}</figcaption>
           </figure>
-          <div className="evidence-transcript" aria-label={t('校样文字摘录', 'Evidence transcript')}>
-            <p><strong>{t('问题', 'Question')}</strong>Ontology 的核心构成要素有哪些？请根据当前项目资料简要回答，并附上原文引用。</p>
-            <p><strong>{t('回答中的引用 2', 'Answer citation 2')}</strong>本体是「领域里有哪些类型的事物、它们如何相连」的蓝图，是数据的形状，不是数据本身，三块积木是实体类型、属性、关系。</p>
-            <p><strong>{t('原文来源 2', 'Source 2')}</strong>「领域里有哪些类型的事物、它们如何相连」的蓝图——是数据的形状，不是数据本身。三块积木：实体类型、属性、关系。</p>
-          </div>
         </div>
       </div>
     </section>

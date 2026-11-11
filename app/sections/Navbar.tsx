@@ -27,6 +27,9 @@ export default function Navbar() {
             <a href="#latest">{t('最新文章', 'Latest essays')}</a>
           </div>
           <LangSwitch />
+          <a href="https://app.contextlm.top/login?next=%2Fchat" className="nav-login" data-testid="nav-login">
+            {t('登录', 'Log in')}
+          </a>
           <Button href={APP_SIGNUP} size="sm" data-testid="nav-cta-signup">
             {t('免费注册', 'Register')}
           </Button>

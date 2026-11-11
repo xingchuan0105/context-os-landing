@@ -22,6 +22,7 @@ export default function Footer() {
           <div>
             <h2>{t('产品', 'Product')}</h2>
             <a href={APP_SIGNUP}>{t('免费注册', 'Register')}</a>
+            <a href="https://app.contextlm.top/login?next=%2Fchat" data-testid="footer-login">{t('登录', 'Log in')}</a>
             <a href="https://app.contextlm.top/scenarios">{t('场景与示例', 'Scenarios and demos')}</a>
             <a href="https://app.contextlm.top/pricing">{t('定价', 'Pricing')}</a>
           </div>
