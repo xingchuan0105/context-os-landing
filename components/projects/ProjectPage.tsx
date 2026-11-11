@@ -24,6 +24,9 @@ export default function ProjectPage({ slug, lang }: Props) {
           </a>
           <nav className="project-nav" aria-label={lang === 'zh' ? '项目页面导航' : 'Project navigation'}>
             <a href={`${home}#studio`}>{lang === 'zh' ? '全部项目' : 'All projects'}</a>
+            <a href="https://app.contextlm.top/login?next=%2Fchat" data-testid="project-nav-login">
+              {lang === 'zh' ? '登录' : 'Log in'}
+            </a>
             <a href={otherLanguage} hrefLang={lang === 'zh' ? 'en' : 'zh-CN'}>
               {lang === 'zh' ? 'English' : '中文'}
             </a>
