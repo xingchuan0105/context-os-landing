@@ -55,33 +55,27 @@ export default function Hero() {
           </dl>
         </div>
 
-        <div className="evidence-proof" aria-label={t('Context OS 真实产品证据', 'Context OS product evidence')}>
-          <figure className="evidence-answer crop-sheet">
-            <a href={PUBLIC_DEMO} data-testid="hero-evidence-answer">
-              <p className="evidence-q">{t('问：Ontology 的核心构成要素有哪些？', 'Q: What are the core building blocks of an ontology?')}</p>
-              <p className="evidence-a">
-                {t(
-                  '答：这批资料里 Ontology 有三种用法，构成要素随视角不同；三套词汇可以对齐，但不要混成一个词。',
-                  'A: In this corpus ontology has three uses; the building blocks vary by vantage point, and the three vocabularies can be aligned without collapsing into one word.',
-                )}
-              </p>
-              <span className="evidence-caption">{t('公开示例：回答与引用', 'Public demo: answer and citations')}</span>
-            </a>
+      </div>
+
+      <div className="site-container">
+          <figure className="evidence-shot">
+            <img
+              src="/images/evidence-answer.png"
+              alt={t(
+                'Context OS 公开示例项目中的真实问答：问题、带编号的原文引用与资料来源列表',
+                'A real Q&A from the Context OS public demo: the question, numbered citations, and the source list',
+              )}
+              width={1920}
+              height={1230}
+              loading="eager"
+            />
+            <figcaption>
+              {t(
+                '公开示例项目 · Ontology 教学/工程实践 · 85 篇资料，回答逐条标注原文引用',
+                'Public demo project · Ontology teaching and practice · 85 sources, every claim cited to the original text',
+              )}
+            </figcaption>
           </figure>
-          <figure className="evidence-source crop-sheet">
-            <a href={PUBLIC_DEMO} data-testid="hero-evidence-source">
-              <p className="evidence-quote">
-                {t(
-                  '「领域里有哪些类型的事物、它们如何相连」的蓝图——是数据的形状，不是数据本身。三块积木：实体类型、属性、关系。',
-                  'A blueprint of which kinds of things exist in a domain and how they connect — the shape of the data, not the data itself. Three building blocks: entity types, properties, relations.',
-                )}
-              </p>
-              <span className="evidence-caption">
-                {t('对应原文段落 · wiki__Synthesis__三类 Ontology 视角对照.md', 'Corresponding source passage · wiki__Synthesis__three-ontology-views.md')}
-              </span>
-            </a>
-          </figure>
-        </div>
       </div>
     </section>
   );
