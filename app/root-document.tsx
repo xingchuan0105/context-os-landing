@@ -21,9 +21,9 @@ const COPY = {
     htmlLang: 'zh-CN',
     ogLocale: 'zh_CN',
     path: '/',
-    title: 'ContextLM — 全能个人 AI 知识库',
+    title: 'ContextLM — 全能个人 AI 知识库：文档问答与原文引用',
     description:
-      'ContextLM 倡导以人工智能增益大众知识、创作与表达。旗下 Context OS 是全能个人 AI 知识库：Chat / RAG / WebSearch、MCP / 云端 API、本地 MCP 与云托管，支持公开分享与按量计费。',
+      'ContextLM 倡导以人工智能增益大众知识、创作与表达。旗下 Context OS 是全能个人 AI 知识库：导入文档提问并核对原文引用，覆盖 Chat / RAG / WebSearch、MCP / 云端 API、本地 MCP 与云托管，支持公开分享与按量计费。',
     ogDescription:
       '一个项目，装下你的全部知识工作：Chat / RAG / WebSearch、MCP / 云端 API、本地 MCP 与云托管。',
   },
@@ -31,7 +31,7 @@ const COPY = {
     htmlLang: 'en',
     ogLocale: 'en_US',
     path: '/en',
-    title: 'ContextLM — Your All-in-One Personal AI Knowledge Base',
+    title: 'ContextLM — All-in-One Personal AI Knowledge Base with Citations',
     description:
       'ContextLM develops AI tools for human knowledge, creation, and expression. Context OS is an all-in-one personal AI knowledge base: Chat / RAG / WebSearch, MCP / Cloud API, Local MCP or cloud hosting, public sharing, and pay-as-you-go pricing.',
     ogDescription:
