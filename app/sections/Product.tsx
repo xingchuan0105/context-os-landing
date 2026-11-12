@@ -90,14 +90,13 @@ export default function Product() {
 
       <section className="corpus-band ink-band" aria-labelledby="corpus-title">
         <div className="site-container corpus-grid">
-          <div className="corpus-number"><strong>285</strong><span>{t('篇工程实践语料', 'engineering sources')}</span></div>
+          <div className="corpus-number"><strong>30</strong><span>{t('篇开放论文', 'open-access papers')}</span></div>
           <div className="corpus-copy">
             <h2 id="corpus-title">{t('不等演示视频，直接进库提问', 'Query the library directly')}</h2>
-            <p>{t('两个真实公开项目都可浏览资料并进行访客问答；大型语料库用于检查检索覆盖与引用密度。', 'Browse sources and ask questions in two live projects. Use the large corpus to test retrieval and citations.')}</p>
+            <p>{t('公开项目可浏览资料并进行访客问答：30 篇开放获取论文，覆盖 STEP 1/5、SELECT、SURMOUNT 与真实世界队列，回答逐条标注原文引用。', 'Browse the sources and ask questions without signing in: 30 open-access papers on STEP 1/5, SELECT, SURMOUNT and real-world cohorts, with every answer cited to its source.')}</p>
           </div>
           <div className="corpus-links">
-            <a href="https://app.contextlm.top/shared/kb/6a2d1cb1-61a5-48ee-b072-5d71a3ff771f">{t('打开官方公开示例项目', 'Open the official public demo')}</a>
-            <a href="https://app.contextlm.top/shared/kb/db5ce973-a03c-4049-84f1-94900051156a">{t('查询 285 篇工程实践深库', 'Query the corpus')}</a>
+            <a href="https://app.contextlm.top/shared/kb/744c1a25-2e83-4661-b92f-8af1ea1860e2">{t('打开 GLP-1 研究对比示例', 'Open the GLP-1 research demo')}</a>
           </div>
         </div>
       </section>

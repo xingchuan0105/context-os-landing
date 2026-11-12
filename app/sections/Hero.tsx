@@ -9,7 +9,7 @@ const APP_SIGNUP =
   encodeURIComponent('/chat') +
   '&utm_source=portal&utm_medium=hero&utm_campaign=signup&utm_content=hero_primary';
 
-const PUBLIC_DEMO = 'https://app.contextlm.top/shared/kb/6a2d1cb1-61a5-48ee-b072-5d71a3ff771f';
+const PUBLIC_DEMO = 'https://app.contextlm.top/shared/kb/744c1a25-2e83-4661-b92f-8af1ea1860e2';
 
 export default function Hero() {
   const { lang, t } = useSiteLocale();
