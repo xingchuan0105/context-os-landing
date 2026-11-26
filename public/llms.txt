@@ -11,6 +11,8 @@
 - 场景与公开示例：https://app.contextlm.top/scenarios
 - 定价：https://app.contextlm.top/pricing
 - 选型对比：https://app.contextlm.top/compare
+- Semdex（Agent 语义副本基础设施）：https://agent.contextlm.top/ · https://semdex.contextlm.top/
+- Rogue Xiangqi（肉鸽象棋试玩）：https://app.contextlm.top/releases/desktop/roguechess/
 
 ## 卫星项目宣传页
 六个项目平级。以下页面说明各自价值、真实或明确标注的示例材料、使用场景和开始方式，再链接到实际站点。

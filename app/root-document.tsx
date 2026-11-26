@@ -108,6 +108,9 @@ export function RootDocument({ lang, children }: { lang: SiteLang; children: Rea
       'https://x.com/cHuaNXiNg105',
       'https://app.contextlm.top/',
       'https://blog.contextlm.top/',
+      'https://agent.contextlm.top/',
+      'https://semdex.contextlm.top/',
+      'https://www.producthunt.com/products/semdex',
     ],
   };
   const siteJsonLd = {
